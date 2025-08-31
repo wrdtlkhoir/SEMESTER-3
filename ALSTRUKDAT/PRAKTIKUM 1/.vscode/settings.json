@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "vector": "c",
+        "boolean.h": "c"
+    }
+}

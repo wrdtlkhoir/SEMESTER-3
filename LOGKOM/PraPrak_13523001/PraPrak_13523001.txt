@@ -1,0 +1,173 @@
+Bagian I  
+
+Nomor 3
+a. Suami dari aihoshino
+Query: | ?- menikah(aihoshino,X).
+no
+Jawaban: tidak ada
+
+b. Kakek buyut dan nenek buyut dari eve
+Query: | ?- anak(eve,X).
+X = suzy ? ;
+X = francesco
+yes
+Query: | ?- anak(francesco,X).
+no
+Query: | ?- anak(suzy,X).
+X = barok ? ;
+X = roxy
+yes
+Query: | ?- anak(roxy,X).
+no
+Query: | ?- anak(barok,X).
+X = makio ? ;
+X = qika
+yes
+Query: | ?- wanita(makio).
+yes
+Query: | ?- pria(qika).
+yes
+Jawaban: kakek buyut qika dan nenek buyut makio
+
+c. Paman dari orang tua francesco
+Query: | ?- anak(francesco,X).
+no
+Jawaban: tidak ada
+
+d. Orang yang memiliki lebih dari satu istri
+Query: | ?- pria(X), menikah(X,_).
+X = qika ? ;
+X = qika ? ;
+X = qika ? ;
+X = panji ? ;
+X = barok ? ;
+X = eriq ? ;
+X = francesco
+yes
+Jawaban: qika
+
+e. Saudara tiri tertua dari shelby
+Query: | ?- saudaratiri(X,shelby).
+X = barok ? ;
+no
+| ?- kakak(X,barok).
+no
+Jawaban: barok
+
+f. Orang tua yang memiliki tepat satu anak
+Query: | ?- anak(X,Y).
+X = shelby
+Y = hinatsuru ? ;
+X = shelby
+Y = qika ? ;
+X = yennefer
+Y = hinatsuru ? ;
+X = yennefer
+Y = qika ? ;
+X = barok
+Y = makio ? ;
+X = barok
+Y = qika ? ;
+X = aqua
+Y = panji ? ;
+X = aqua
+Y = frieren ? ;
+X = ruby
+Y = panji ? ;
+X = ruby
+Y = frieren ? ;
+X = suzy
+Y = barok ? ;
+X = suzy
+Y = roxy ? ;
+X = aihoshino
+Y = ruby ? ;
+X = aihoshino
+Y = eriq ? ;
+X = eve
+Y = suzy ? ;
+X = eve
+Y = francesco
+(31 ms) yes
+Jawaban: makio,barok,roxy,ruby,eriq,suzy,francesco
+
+g. Pria yang memiliki mertua berusia lebih dari 99 tahun
+Query: | ?- pria(X), mertua(Y,X), usia(Y,Z), Z>99.
+X = eriq
+Y = panji
+Z = 124 ? ;
+no
+Jawaban: eriq
+
+h. Orang yatim piatu dengan usia termuda
+Query: | ?- yatimpiatu(X).
+X = hinatsuru ? ;
+X = makio ? ;
+X = suma ? ;
+X = frieren ? ;
+X = roxy ? ;
+X = qika ? ;
+X = panji ? ;
+X = eriq ? ;
+X = francesco
+(16 ms) yes
+Query: | ?- usia(hinatsuru,X).
+X = 105
+yes
+Query: | ?- usia(makio,X).
+X = 96
+yes
+Query: | ?- usia(suma,X).
+X = 86
+yes
+Query: | ?- usia(frieren,X).
+X = 90
+yes
+Query: | ?- usia(roxy,X).
+X = 70
+yes
+Query: | ?- usia(qika,X).
+X = 109
+yes
+Query: | ?- usia(panji,X).
+X = 124
+yes
+Query: | ?- usia(eriq,X).
+X = 69
+yes
+Query: | ?- usia(francesco,X).
+X = 25
+yes
+Jawaban: francesco
+
+i. Orang diatas 60 tahun yang statusnya menikah dengan orang yang memiliki saudara lebih dari 1 orang
+Query: | ?- usia(X,Y), Y>60, menikah(X,Z), saudara(Z,Q),saudara(Z,W), Q\==W.
+Q = shelby
+W = yennefer
+X = roxy
+Y = 70
+Z = barok ? ;
+Q = yennefer
+W = shelby
+X = roxy
+Y = 70
+Z = barok ? ;
+(31 ms) no
+Jawaban: roxy
+
+j. Seluruh keturunan qika yang memiliki tepat 2 keponakan
+Query: | ?- keturunan(X,qika).
+X = shelby ? ;
+X = yennefer ? ;
+X = barok ? ;
+X = suzy ? ;
+no
+Query: | ?- keponakan(X,shelby).
+no
+Query: | ?- keponakan(X,yennefer).
+no
+Query: | ?- keponakan(X,barok).
+no
+Query: | ?- keponakan(X,suzy).
+Jawaban: tidak ada
+

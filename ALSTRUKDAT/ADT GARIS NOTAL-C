@@ -1,0 +1,190 @@
+#include <stdio.h>
+#include <math.h>
+
+// Definisi Struktur POINT
+typedef struct {
+    float X;
+    float Y;
+} POINT;
+
+// Definisi Struktur GARIS
+typedef struct {
+    POINT PAw;  // Titik Awal
+    POINT PAkh; // Titik Akhir
+} GARIS;
+
+
+//FUNGSI UNTUK POINT
+// Fungsi untuk membandingkan dua POINT
+int EQ_POINT(POINT P1, POINT P2) {
+    return (P1.X == P2.X && P1.Y == P2.Y);
+}
+
+// Fungsi untuk menghitung jarak antara dua POINT (Euclidean distance)
+float Jarak(POINT P1, POINT P2) {
+    return sqrt(pow(P1.X - P2.X, 2) + pow(P1.Y - P2.Y, 2));
+}
+
+// Fungsi untuk mencetak POINT
+void TulisPOINT(POINT P) {
+    printf("(%.2f, %.2f)", P.X, P.Y);
+}
+
+// Fungsi untuk membaca POINT dari input
+void BacaPOINT(POINT *P) {
+    printf("Masukkan koordinat X dan Y: ");
+    scanf("%f %f", &(P->X), &(P->Y));
+}
+
+
+//FUNGSI UNTUK GARIS
+// Fungsi untuk membuat GARIS dari dua POINT
+void MakeGARIS(POINT P1, POINT P2, GARIS *L) {
+    L->PAw = P1;
+    L->PAkh = P2;
+}
+
+// Fungsi untuk membaca GARIS yang valid
+void BacaGARIS(GARIS *L) {
+    POINT P1, P2;
+    do {
+        BacaPOINT(&P1);
+        BacaPOINT(&P2);
+    } while (EQ_POINT(P1, P2)); // Validasi agar P1 ≠ P2
+    MakeGARIS(P1, P2, L);
+}
+
+// Fungsi untuk menulis GARIS dalam format ((x1, y1), (x2, y2))
+void TulisGARIS(GARIS L) {
+    printf("(");
+    TulisPOINT(L.PAw);
+    printf(", ");
+    TulisPOINT(L.PAkh);
+    printf(")\n");
+}
+
+// Fungsi Relasional GARIS
+int EQ(GARIS L1, GARIS L2) {
+    return EQ_POINT(L1.PAw, L2.PAw) && EQ_POINT(L1.PAkh, L2.PAkh);
+}
+
+int NEQ(GARIS L1, GARIS L2) {
+    return !EQ(L1, L2);
+}
+
+// Fungsi Letak Garis
+int IsOnSbX(GARIS L) {
+    return (L.PAw.Y == 0 && L.PAkh.Y == 0);
+}
+
+int IsOnSbY(GARIS L) {
+    return (L.PAw.X == 0 && L.PAkh.X == 0);
+}
+
+// Fungsi Predikat Garis
+int IsTegakLurus(GARIS L, GARIS L1) {
+    float dx1 = L.PAkh.X - L.PAw.X;
+    float dy1 = L.PAkh.Y - L.PAw.Y;
+    float dx2 = L1.PAkh.X - L1.PAw.X;
+    float dy2 = L1.PAkh.Y - L1.PAw.Y;
+    return (dx1 * dx2 + dy1 * dy2) == 0;
+}
+
+int IsSejajar(GARIS L, GARIS L1) {
+    float dx1 = L.PAkh.X - L.PAw.X;
+    float dy1 = L.PAkh.Y - L.PAw.Y;
+    float dx2 = L1.PAkh.X - L1.PAw.X;
+    float dy2 = L1.PAkh.Y - L1.PAw.Y;
+    return (dy1 * dx2) == (dy2 * dx1);
+}
+
+// Fungsi Operasi Lain pada GARIS
+GARIS HslGeser(GARIS L, int DX, int DY) {
+    GARIS L_geser;
+    L_geser.PAw.X = L.PAw.X + DX;
+    L_geser.PAw.Y = L.PAw.Y + DY;
+    L_geser.PAkh.X = L.PAkh.X + DX;
+    L_geser.PAkh.Y = L.PAkh.Y + DY;
+    return L_geser;
+}
+
+GARIS MirrorOf(GARIS L, int SbX, int SbY) {
+    GARIS L_cermin = L;
+    if (SbX) {
+        L_cermin.PAw.Y = -L.PAw.Y;
+        L_cermin.PAkh.Y = -L.PAkh.Y;
+    }
+    if (SbY) {
+        L_cermin.PAw.X = -L.PAw.X;
+        L_cermin.PAkh.X = -L.PAkh.X;
+    }
+    return L_cermin;
+}
+
+float Panjang(GARIS L) {
+    return Jarak(L.PAw, L.PAkh);
+}
+
+float Arah(GARIS L) {
+    return atan2(L.PAkh.Y - L.PAw.Y, L.PAkh.X - L.PAw.X) * (180 / M_PI);
+}
+
+float SudutGaris(GARIS L, GARIS L1) {
+    float dx1 = L.PAkh.X - L.PAw.X;
+    float dy1 = L.PAkh.Y - L.PAw.Y;
+    float dx2 = L1.PAkh.X - L1.PAw.X;
+    float dy2 = L1.PAkh.Y - L1.PAw.Y;
+    float dot_product = dx1 * dx2 + dy1 * dy2;
+    float magnitude_L = Panjang(L);
+    float magnitude_L1 = Panjang(L1);
+    return acos(dot_product / (magnitude_L * magnitude_L1)) * (180 / M_PI);
+}
+
+// Operasi Modifikasi GARIS
+void Geser(GARIS *L, int Deltax, int Deltay) {
+    L->PAw.X += Deltax;
+    L->PAw.Y += Deltay;
+    L->PAkh.X += Deltax;
+    L->PAkh.Y += Deltay;
+}
+
+void Mirror(GARIS *L, int SbX, int SbY) {
+    if (SbX) {
+        L->PAw.Y = -L->PAw.Y;
+        L->PAkh.Y = -L->PAkh.Y;
+    }
+    if (SbY) {
+        L->PAw.X = -L->PAw.X;
+        L->PAkh.X = -L->PAkh.X;
+    }
+}
+
+void Putar(GARIS *L, float Sudut) {
+    float theta = Sudut * (M_PI / 180);
+    POINT PAw_new, PAkh_new;
+
+    // Rotasi titik awal
+    PAw_new.X = L->PAw.X * cos(theta) - L->PAw.Y * sin(theta);
+    PAw_new.Y = L->PAw.X * sin(theta) + L->PAw.Y * cos(theta);
+
+    // Rotasi titik akhir
+    PAkh_new.X = L->PAkh.X * cos(theta) - L->PAkh.Y * sin(theta);
+    PAkh_new.Y = L->PAkh.X * sin(theta) + L->PAkh.Y * cos(theta);
+
+    L->PAw = PAw_new;
+    L->PAkh = PAkh_new;
+}
+
+
+//CONTOH PENGGUNAKAN
+int main() {
+    GARIS L;
+    BacaGARIS(&L);
+    TulisGARIS(L);
+    
+    printf("Panjang Garis: %.2f\n", Panjang(L));
+    printf("Arah Garis: %.2f derajat\n", Arah(L));
+
+    return 0;
+}
+
